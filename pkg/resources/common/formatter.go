@@ -1,6 +1,7 @@
 package common
 
 import (
+	"fmt"
 	"net/http"
 	"slices"
 	"strconv"
@@ -267,6 +268,7 @@ func convertMetadataTimestampFields(request *types.APIRequest, gvk schema2.Group
 					return
 				}
 
+				fmt.Println("!!!!!!!! curValue: ", curValue[index])
 				timeValue, ok := curValue[index].(string)
 				if !ok {
 					logrus.Warnf("time field isn't a string")
